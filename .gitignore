@@ -24,11 +24,15 @@ lerna-debug.log*
 coverage/
 playwright-report/
 test-results/
+.playwright-mcp/
 
 # Local tooling
 *.local
 *.local.*
 .playwright-cli/
+
+# Security artifacts
+sbom.cdx.json
 
 # AI assistants and coding agents
 AGENTS.md

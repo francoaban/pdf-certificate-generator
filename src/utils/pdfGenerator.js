@@ -258,10 +258,21 @@ function batchConfig(config) {
 
 /** URL (blob) de un PDF de una página, para la vista previa. */
 export async function buildPreviewUrl(record, options = {}) {
+  const { url } = await buildPreview(record, options)
+  return url
+}
+
+/**
+ * Vista previa de una página: URL (blob) para abrir el PDF y sus bytes, para
+ * rasterizarlo en un canvas (los navegadores móviles no muestran PDF en iframes).
+ */
+export async function buildPreview(record, options = {}) {
   const ctx = await prepare(options)
   const doc = createDoc(ctx)
   await drawCertificate(doc, record, ctx.opts, ctx.style, ctx.logo)
-  return URL.createObjectURL(doc.output('blob'))
+  const data = doc.output('arraybuffer')
+  const url = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }))
+  return { url, data }
 }
 
 export async function generateCertificate(record, options = {}, config = {}) {
