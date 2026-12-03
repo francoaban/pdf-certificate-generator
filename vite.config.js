@@ -67,7 +67,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,ttf,webmanifest}'],
+        // mjs: incluye el worker de pdf.js que usa la vista previa.
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,jpg,jpeg,webp,ttf,webmanifest}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),
